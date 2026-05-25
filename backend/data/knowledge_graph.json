@@ -1,0 +1,28 @@
+{
+  "course": "机器学习入门",
+  "nodes": [
+    {"id": "ml_intro", "title": "机器学习概述", "difficulty": 1, "duration_min": 30},
+    {"id": "linear_algebra", "title": "线性代数基础", "difficulty": 2, "duration_min": 60},
+    {"id": "probability", "title": "概率论基础", "difficulty": 2, "duration_min": 60},
+    {"id": "linear_regression", "title": "线性回归", "difficulty": 3, "duration_min": 50},
+    {"id": "logistic_regression", "title": "逻辑回归", "difficulty": 3, "duration_min": 50},
+    {"id": "gradient_descent", "title": "梯度下降", "difficulty": 3, "duration_min": 45},
+    {"id": "decision_tree", "title": "决策树", "difficulty": 3, "duration_min": 50},
+    {"id": "svm", "title": "支持向量机", "difficulty": 4, "duration_min": 70},
+    {"id": "neural_network", "title": "神经网络入门", "difficulty": 4, "duration_min": 80},
+    {"id": "cnn", "title": "卷积神经网络", "difficulty": 5, "duration_min": 90}
+  ],
+  "edges": [
+    ["ml_intro", "linear_regression"],
+    ["linear_algebra", "linear_regression"],
+    ["linear_algebra", "logistic_regression"],
+    ["probability", "logistic_regression"],
+    ["linear_regression", "gradient_descent"],
+    ["logistic_regression", "gradient_descent"],
+    ["ml_intro", "decision_tree"],
+    ["gradient_descent", "svm"],
+    ["linear_algebra", "svm"],
+    ["gradient_descent", "neural_network"],
+    ["neural_network", "cnn"]
+  ]
+}

@@ -4,10 +4,12 @@ import ProfilePage from "./pages/ProfilePage.jsx";
 import ResourcesPage from "./pages/ResourcesPage.jsx";
 import PathPage from "./pages/PathPage.jsx";
 import QAPage from "./pages/QAPage.jsx";
+import AgentChatPage from "./pages/AgentChatPage.jsx";
 
 const { Header, Content } = Layout;
 
 const items = [
+  { key: "/agent", label: <Link to="/agent">智能助手</Link> },
   { key: "/profile", label: <Link to="/profile">画像构建</Link> },
   { key: "/path", label: <Link to="/path">学习路径</Link> },
   { key: "/resources", label: <Link to="/resources">资源生成</Link> },
@@ -16,7 +18,7 @@ const items = [
 
 export default function App() {
   const { pathname } = useLocation();
-  const selected = items.find((i) => pathname.startsWith(i.key))?.key || "/profile";
+  const selected = items.find((i) => pathname.startsWith(i.key))?.key || "/agent";
   return (
     <Layout style={{ minHeight: "100vh" }}>
       <Header style={{ display: "flex", alignItems: "center", background: "#001529" }}>
@@ -27,7 +29,8 @@ export default function App() {
       </Header>
       <Content className="ls-content">
         <Routes>
-          <Route path="/" element={<Navigate to="/profile" replace />} />
+          <Route path="/" element={<Navigate to="/agent" replace />} />
+          <Route path="/agent" element={<AgentChatPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/path" element={<PathPage />} />
           <Route path="/resources" element={<ResourcesPage />} />
